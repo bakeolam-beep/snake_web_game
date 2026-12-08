@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Snake</h1>
+            <div class="scores">
+                <div class="score-box">
+                    <span class="score-label">Score</span>
+                    <span class="score-value" id="current-score">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="score-label">Best</span>
+                    <span class="score-value" id="high-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <canvas id="game-canvas"></canvas>
+            <div class="overlay" id="overlay">
+                <div class="overlay-content">
+                    <h2 id="overlay-title">Snake Game</h2>
+                    <p id="overlay-message">Choose difficulty and press Start</p>
+                    <div class="difficulty-selector">
+                        <button class="diff-btn active" data-difficulty="easy">Easy</button>
+                        <button class="diff-btn" data-difficulty="medium">Medium</button>
+                        <button class="diff-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                    <button class="btn btn-primary" id="start-btn">Start Game</button>
+                </div>
+            </div>
+            <div class="pause-indicator" id="pause-indicator">
+                <span>⏸️ Paused</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-row">
+                <button class="btn btn-control" id="pause-btn" title="Pause (Space)">⏸️ Pause</button>
+                <button class="btn btn-control" id="restart-btn" title="Restart (R)">🔄 Restart</button>
+            </div>
+            <div class="touch-controls" id="touch-controls">
+                <div class="d-pad">
+                    <button class="d-btn d-up" id="btn-up" aria-label="Up">▲</button>
+                    <div class="d-middle">
+                        <button class="d-btn d-left" id="btn-left" aria-label="Left">◀</button>
+                        <button class="d-btn d-center" id="btn-center">●</button>
+                        <button class="d-btn d-right" id="btn-right" aria-label="Right">▶</button>
+                    </div>
+                    <button class="d-btn d-down" id="btn-down" aria-label="Down">▼</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Use <kbd>Arrow Keys</kbd> or <kbd>WASD</kbd> to move • <kbd>Space</kbd> to pause • <kbd>R</kbd> to restart</p>
+            <p class="mobile-hint">Swipe or use D-pad on mobile</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
